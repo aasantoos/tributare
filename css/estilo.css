@@ -153,8 +153,24 @@ input[type="range"]::-moz-range-thumb { width: 1.25rem; height: 1.25rem; border:
   .servicos li:hover { border-color: var(--azul); box-shadow: 0 12px 28px rgb(0 40 100 / .14); transform: translateY(-3px); }
 }
 
+/* Atendimento */
+.atendimento { padding-bottom: var(--secao); background: linear-gradient(var(--fundo-forte), var(--fundo)); }
+.atendimento-grade { display: grid; gap: 3rem; }
+.etapas { margin-top: 2.25rem; counter-reset: etapa; }
+.etapas li { position: relative; padding: .3rem 0 2rem 4rem; counter-increment: etapa; }
+.etapas li:last-child { padding-bottom: 0; }
+.etapas li::before { content: counter(etapa); position: absolute; left: 0; top: 0; z-index: 1; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--azul); color: #fff; font: 700 1.1rem/1 var(--titulo); }
+.etapas li:not(:last-child)::after { content: ""; position: absolute; left: calc(1.25rem - 1px); top: 2.5rem; bottom: 0; width: 2px; background: #a9c4e0; }
+.etapas p { margin-top: .25rem; }
+.troca { align-self: center; padding: clamp(1.6rem, 3.5vw, 2.75rem); border: 1px solid var(--linha); border-radius: 1.25rem; background: #fff; }
+.troca h3 { margin-bottom: .75rem; font-size: clamp(1.4rem, 2.2vw, 1.75rem); }
+.troca ul { display: grid; gap: .9rem; margin-block: 1.5rem; }
+.troca li { display: flex; gap: .8rem; color: var(--marinho); font-weight: 500; }
+.troca li .icone { width: 1.25rem; height: 1.25rem; margin-top: .2rem; color: var(--azul); stroke-width: 2.5; }
+.troca .link-seta { margin-top: 1rem; }
+
 /* Sobre */
-.sobre { padding-block: var(--secao); background: linear-gradient(var(--fundo-forte), #f6fafd); }
+.sobre { padding-bottom: var(--secao); background: linear-gradient(var(--fundo), #f6fafd); }
 .sobre-grade { display: grid; gap: 3rem; }
 .ficha { align-self: start; padding: clamp(1.6rem, 3vw, 2.25rem); border: 1px solid var(--linha); border-radius: 1.25rem; background: #fff; }
 .ficha img { width: 4rem; height: auto; }
@@ -234,6 +250,7 @@ input[type="range"]::-moz-range-thumb { width: 1.25rem; height: 1.25rem; border:
   .abertura-grade { grid-template-columns: 1.15fr 1fr; align-items: center; gap: 4rem; }
   .painel { min-height: 30rem; padding: 1.75rem; }
   .planejamento-grade { grid-template-columns: 1fr 1fr; align-items: center; gap: 5rem; }
+  .atendimento-grade { grid-template-columns: 1.1fr 1fr; gap: 5rem; }
   .comparador { grid-template-columns: 1fr 1fr; gap: 2.25rem 4.5rem; }
   .comparador-nota { grid-column: 1 / -1; }
   .cabeca { grid-template-columns: 1fr auto; align-items: end; }

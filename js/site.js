@@ -71,7 +71,7 @@ if (!semMovimento) {
     i.target.classList.remove('esperando');
     olharBlocos.unobserve(i.target);
   }), { rootMargin: '0px 0px -8% 0px' });
-  $$('.regimes, .comparador, .passos li, .servicos li, .ficha, .historia, .contato-caixa').forEach(bloco => {
+  $$('.regimes, .comparador, .passos li, .servicos li, .etapas li, .troca, .ficha, .historia, .contato-caixa').forEach(bloco => {
     if (bloco.getBoundingClientRect().top < innerHeight) return;
     bloco.classList.add('surge', 'esperando');
     olharBlocos.observe(bloco);
